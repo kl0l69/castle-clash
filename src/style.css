@@ -104,8 +104,8 @@ html, body {
 .player-row .bar-fill { background: linear-gradient(90deg, #8db6ff, #1f5ad6); }
 .bar-ghost { background: rgba(255, 255, 255, 0.55); transition: transform 0.55s cubic-bezier(.2,.8,.2,1); }
 .bar-label {
-  font-size: 11px; font-weight: 700; color: #cdd5e6;
-  min-width: 58px; text-align: center; font-variant-numeric: tabular-nums;
+  font-size: 12px; font-weight: 800; color: #e8edf7; letter-spacing: 0.02em;
+  min-width: 74px; text-align: center; font-variant-numeric: tabular-nums;
   direction: ltr; unicode-bidi: isolate;
 }
 
@@ -246,6 +246,17 @@ html, body {
   box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 .result-inner.small { max-width: 340px; }
+
+.brand {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin: 0 0 10px;
+  color: #cfd8ea;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  font-weight: 700;
+}
+.brand svg { width: 26px; height: 26px; }
+.brand span { direction: ltr; }
 
 .eyebrow {
   margin: 0 0 6px;

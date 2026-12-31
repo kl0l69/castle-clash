@@ -7,9 +7,8 @@ export const rand = (a, b) => a + Math.random() * (b - a);
 export const randInt = (a, b) => Math.floor(rand(a, b + 1));
 export const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
-const AR_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 export function ar(value) {
-  return String(Math.max(0, Math.round(value))).replace(/\d/g, (d) => AR_DIGITS[+d]);
+  return String(Math.max(0, Math.round(value)));
 }
 
 export function ease(t) {

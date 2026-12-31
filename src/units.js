@@ -32,7 +32,8 @@ export class Unit {
     const built = buildUnitMesh(typeId, teamId);
     this.mesh = built.root;
     this.weapon = built.weapon;
-    this.height = built.height;
+    this.modelScale = 1.75;
+    this.height = built.height * this.modelScale;
     this.mesh.position.copy(this.pos);
     this.mesh.rotation.y = teamId === 'player' ? 0 : Math.PI;
 
@@ -218,7 +219,7 @@ export class Unit {
       this.deathTimer += dt;
       this.mesh.position.y -= dt * 0.35;
       const s = Math.max(0, 1 - this.deathTimer / 1.6);
-      this.mesh.scale.setScalar(s * 0.98);
+      this.mesh.scale.setScalar(s * 0.98 * this.modelScale);
       if (this.deathTimer > 1.6) this.remove = true;
       return;
     }
@@ -226,7 +227,7 @@ export class Unit {
     if (this.spawnAnim < 1) {
       this.spawnAnim = Math.min(1, this.spawnAnim + dt * 3.4);
       const s = this.spawnAnim < 1 ? 0.35 + this.spawnAnim * 0.65 : 1;
-      this.mesh.scale.setScalar(s);
+      this.mesh.scale.setScalar(s * this.modelScale);
       this.mesh.position.y = (1 - this.spawnAnim) * 0.6;
     }
 

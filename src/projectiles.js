@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { mergeColored } from './util.js';
+import { ARENA } from './config.js';
 
 const G = 14;
 
@@ -152,7 +153,7 @@ export class ProjectileSystem {
       this.audio.play('stone', { volume: 0.85 });
       game.splashDamage(p.teamId, pos, p.splash, p.damage);
       game.shake(0.22);
-      if (p.toCastle || Math.abs(pos.z - (p.teamId === 'player' ? -17.6 : 17.6)) < 4.2) {
+      if (p.toCastle || Math.abs(pos.z - (p.teamId === 'player' ? ARENA.enemyGateZ : ARENA.playerGateZ)) < 4.2) {
         game.damageCastle(enemyTeam, p.castleDamage, pos);
       }
       return;

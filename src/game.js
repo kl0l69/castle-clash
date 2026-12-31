@@ -111,8 +111,8 @@ export class Game {
     const h = window.innerHeight;
     this.camera.aspect = w / h;
     const aspect = this.camera.aspect;
-    const factor = aspect < 0.7 ? 1.04 : aspect > 1.5 ? 0.94 : 1.0;
-    const dist = 62 * factor;
+    const factor = aspect < 0.7 ? 1.02 : aspect > 1.5 ? 0.96 : 1.0;
+    const dist = 48 * factor;
     const pitch = THREE.MathUtils.degToRad(41);
     this.cameraBase.set(
       this.cameraTarget.x,

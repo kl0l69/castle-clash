@@ -224,7 +224,7 @@ export class UI {
       <div class="stat"><b>${ar(s.sent)}</b><span>وحدة أرسلتها</span></div>
       <div class="stat"><b>${ar(s.kills)}</b><span>قتيل من العدو</span></div>
       <div class="stat"><b>${ar(s.earned)}</b><span>ذهب من الغنائم</span></div>
-      <div class="stat"><b>${ar(mins)}:${ar(secs).padStart(2, '٠')}</b><span>مدة المعركة</span></div>`;
+      <div class="stat"><b>${ar(mins)}:${String(Math.floor(s.time % 60)).padStart(2, '0')}</b><span>مدة المعركة</span></div>`;
     this.el.result.classList.remove('hidden');
   }
 

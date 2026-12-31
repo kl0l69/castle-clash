@@ -2,9 +2,9 @@
 
 export const ARENA = {
   halfWidth: 8.4,
-  playerGateZ: 17.6,
-  enemyGateZ: -17.6,
-  spawnZ: 14.6,
+  playerGateZ: 14.2,
+  enemyGateZ: -14.2,
+  spawnZ: 11.6,
   castleHP: 5000,
   laneJitter: 5.6,
 };
