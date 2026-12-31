@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#0a0d16" />
+<meta name="description" content="صراع القلاع: لعبة حرب قلاع ثلاثية الأبعاد داخل المتصفح" />
+<title>صراع القلاع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+<div id="app">
+  <canvas id="scene"></canvas>
+  <canvas id="fx"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="top">
+      <div class="castle-bar enemy">
+        <div class="crest red" aria-hidden="true"></div>
+        <div class="bar-track"><div class="bar-ghost" id="enemy-ghost"></div><div class="bar-fill" id="enemy-fill"></div></div>
+        <div class="bar-label" id="enemy-hp">٥٠٠٠</div>
+      </div>
+      <button id="btn-pause" class="icon-btn" aria-label="إيقاف مؤقت">
+        <svg viewBox="0 0 24 24"><rect x="7" y="5" width="3.6" height="14" rx="1.4"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.4"/></svg>
+      </button>
+    </div>
+
+    <div class="bottom">
+      <div class="player-row">
+        <div class="crest blue" aria-hidden="true"></div>
+        <div class="bar-track"><div class="bar-ghost" id="player-ghost"></div><div class="bar-fill" id="player-fill"></div></div>
+        <div class="bar-label" id="player-hp">٥٠٠٠</div>
+      </div>
+      <div class="dock">
+        <div class="cards" id="cards"></div>
+        <div class="spells" id="spells"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="menu" class="screen">
+    <div class="menu-inner">
+      <p class="eyebrow">حقيبة المصمم · لعبة</p>
+      <h1>صراع القلاع</h1>
+      <p class="tagline">قلعتك في مواجهة قلعة العدو. اجمع الذهب، أرسل الجيوش، واسحق الأسوار قبل أن تسقط أسوارك.</p>
+      <div class="difficulty" id="difficulty">
+        <button data-diff="easy">مبتدئ</button>
+        <button data-diff="normal" class="active">محارب</button>
+        <button data-diff="hard">أسطوري</button>
+      </div>
+      <button id="btn-start" class="primary">ابدأ المعركة</button>
+      <ul class="hints">
+        <li>اضغط على البطاقة لإرسال الوحدة فورًا من بوابتك.</li>
+        <li>الذهب يزيد تلقائيًا، وكل قتيل يمنحك ذهبًا إضافيًا.</li>
+        <li>التعاويذ تُلقى على أرض المعركة بلمسة على المكان.</li>
+      </ul>
+      <button id="btn-sound" class="ghost">الصوت: مفعّل</button>
+    </div>
+  </div>
+
+  <div id="result" class="screen hidden">
+    <div class="result-inner">
+      <h2 id="result-title">انتصار</h2>
+      <p id="result-sub"></p>
+      <div class="stats" id="result-stats"></div>
+      <button id="btn-again" class="primary">معركة جديدة</button>
+    </div>
+  </div>
+
+  <div id="pause" class="screen hidden">
+    <div class="result-inner small">
+      <h2>توقّف مؤقت</h2>
+      <button id="btn-resume" class="primary">متابعة</button>
+      <button id="btn-quit" class="ghost">الخروج للمعسكر</button>
+    </div>
+  </div>
+
+  <div id="toast" aria-live="polite"></div>
+  <div id="flash"></div>
+  <div id="loader"><div class="spinner"></div><span>جارٍ تجهيز أرض المعركة…</span></div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/": "./vendor/addons/"
+  }
+}
+</script>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
