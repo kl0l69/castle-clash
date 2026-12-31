@@ -146,14 +146,19 @@ export function buildTerrain(scene) {
     trunk.castShadow = true;
     t.add(trunk);
     const mat = leafMats[Math.floor(Math.random() * leafMats.length)];
-    const layers = 3;
-    for (let l = 0; l < layers; l++) {
-      const cone = new THREE.Mesh(new THREE.ConeGeometry(1.7 - l * 0.38, 1.8, 8), mat);
-      cone.position.y = 2.5 + l * 1.05;
-      cone.rotation.y = rand(0, 3);
-      cone.castShadow = true;
-      cone.receiveShadow = true;
-      t.add(cone);
+    const blobs = [
+      { y: 3.0, r: 1.55 },
+      { y: 4.0, r: 1.25 },
+      { y: 4.9, r: 0.9 },
+    ];
+    for (const b of blobs) {
+      const leaf = new THREE.Mesh(new THREE.IcosahedronGeometry(b.r, 1), mat);
+      leaf.position.set(rand(-0.15, 0.15), b.y, rand(-0.15, 0.15));
+      leaf.scale.y = 0.85;
+      leaf.rotation.y = rand(0, 3);
+      leaf.castShadow = true;
+      leaf.receiveShadow = true;
+      t.add(leaf);
     }
     const scale = rand(0.85, 1.7);
     t.position.set(x, y, z);

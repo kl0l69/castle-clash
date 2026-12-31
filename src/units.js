@@ -33,7 +33,7 @@ export class Unit {
     this.mesh = built.root;
     this.parts = built.parts || {};
     this.bodyBaseY = this.parts.body ? this.parts.body.position.y : 0;
-    this.modelScale = 1.5;
+    this.modelScale = 1.7;
     this.height = built.height * this.modelScale;
     this.mesh.scale.setScalar(this.modelScale);
     this.mesh.position.copy(this.pos);
@@ -328,6 +328,56 @@ export class Unit {
     }
     if (p.body) p.body.rotation.x = 0.14 * swing;
     this.mesh.position.x = this.pos.x - this.team.dir * 0.1 * swing;
+  }
+}
+
+/**
+ * ظلال تلامس ناعمة تحت الوحدات: نداء رسم واحد للجميع.
+ */
+export class ShadowBlobs {
+  constructor(scene, max = 220) {
+    this.max = max;
+    const geo = new THREE.PlaneGeometry(1, 1);
+    geo.rotateX(-Math.PI / 2);
+    const tex = (() => {
+      const c = document.createElement('canvas');
+      c.width = c.height = 64;
+      const ctx = c.getContext('2d');
+      const g = ctx.createRadialGradient(32, 32, 1, 32, 32, 32);
+      g.addColorStop(0, 'rgba(0,0,0,0.5)');
+      g.addColorStop(0.6, 'rgba(0,0,0,0.22)');
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 64, 64);
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      return t;
+    })();
+    const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0.85 });
+    this.mesh = new THREE.InstancedMesh(geo, mat, max);
+    this.mesh.frustumCulled = false;
+    this.mesh.renderOrder = 2;
+    scene.add(this.mesh);
+    this.matrix = new THREE.Matrix4();
+    this.quat = new THREE.Quaternion();
+    this.pos = new THREE.Vector3();
+    this.scaleV = new THREE.Vector3();
+  }
+
+  update(units) {
+    let i = 0;
+    for (const u of units) {
+      if (i >= this.max) break;
+      const a = u.alive ? 1 : Math.max(0, 1 - u.deathTimer / 1.6);
+      this.pos.set(u.pos.x, 0.04, u.pos.z);
+      const r = (u.radius || 0.4) * 3.1 * a;
+      this.scaleV.set(r, 1, r);
+      this.matrix.compose(this.pos, this.quat, this.scaleV);
+      this.mesh.setMatrixAt(i, this.matrix);
+      i++;
+    }
+    this.mesh.count = i;
+    this.mesh.instanceMatrix.needsUpdate = true;
   }
 }
 

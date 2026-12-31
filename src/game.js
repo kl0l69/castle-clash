@@ -9,7 +9,7 @@ import { buildSky } from './sky.js';
 import { buildTerrain } from './terrain.js';
 import { Castle } from './castle.js';
 import { Effects } from './particles.js';
-import { Unit, HealthBars } from './units.js';
+import { Unit, HealthBars, ShadowBlobs } from './units.js';
 import { ProjectileSystem } from './projectiles.js';
 import { EnemyAI } from './ai.js';
 import { AudioEngine } from './audio.js';
@@ -49,6 +49,7 @@ export class Game {
     this.castles.enemy.hp = ARENA.castleHP;
 
     this.healthBars = new HealthBars(this.scene);
+    this.shadowBlobs = new ShadowBlobs(this.scene);
 
     this.aimRing = new THREE.Mesh(
       new THREE.RingGeometry(0.94, 1, 48),
@@ -112,7 +113,7 @@ export class Game {
     this.camera.aspect = w / h;
     const aspect = this.camera.aspect;
     const factor = aspect < 0.7 ? 1.02 : aspect > 1.5 ? 0.96 : 1.0;
-    const dist = 53 * factor;
+    const dist = 50 * factor;
     const pitch = THREE.MathUtils.degToRad(43);
     this.cameraBase.set(
       this.cameraTarget.x,
@@ -397,6 +398,7 @@ export class Game {
     this.updateCamera(dt);
     if (this.aimRing.visible) this.aimRing.material.opacity = 0.32 + Math.sin(this.time * 6) * 0.16;
     this.healthBars.update(this.units, this.camera);
+    this.shadowBlobs.update(this.units);
     this.ui.update(dt);
   }
 
