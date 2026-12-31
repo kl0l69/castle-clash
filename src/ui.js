@@ -3,14 +3,65 @@ import { UNITS, SPELLS, UNIT_ORDER, SPELL_ORDER, ARENA, ECONOMY, DIFFICULTIES } 
 import { ar, clamp } from './util.js';
 
 const ICONS = {
-  swordsman: '<svg viewBox="0 0 24 24" fill="none" stroke="#f0e6d2" stroke-width="1.7" stroke-linecap="round"><path d="M17.5 3.5 9 12l3 3 8.5-8.5V3.5h-3z"/><path d="M8 13l3 3-4.5 4.5-3-3L8 13z"/><path d="M13 8l3 3"/></svg>',
-  archer: '<svg viewBox="0 0 24 24" fill="none" stroke="#f0e6d2" stroke-width="1.7" stroke-linecap="round"><path d="M5 4c9 0 15 6 15 15"/><path d="M5 4l14 15"/><path d="M5 4v5M5 4h5"/><path d="M19 19l-2-5M19 19l-5-2"/></svg>',
-  knight: '<svg viewBox="0 0 24 24" fill="none" stroke="#f0e6d2" stroke-width="1.7" stroke-linecap="round"><path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6l7-3z"/><path d="M12 8v7M9 11h6"/></svg>',
-  catapult: '<svg viewBox="0 0 24 24" fill="none" stroke="#f0e6d2" stroke-width="1.7" stroke-linecap="round"><path d="M3 19h18"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/><path d="M7 15l5-9 5 4"/><path d="M17 6.5l2-2"/></svg>',
-  priest: '<svg viewBox="0 0 24 24" fill="none" stroke="#f0e6d2" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v15"/><circle cx="12" cy="6" r="3"/><path d="M8 21h8"/><path d="M9 12h6"/></svg>',
-  meteor: '<svg viewBox="0 0 24 24" fill="none" stroke="#ffb066" stroke-width="1.7" stroke-linecap="round"><circle cx="15" cy="15" r="4"/><path d="M12 12L3 3M8 12L4 8M12 8l-4-4"/></svg>',
-  frost: '<svg viewBox="0 0 24 24" fill="none" stroke="#9fd8ff" stroke-width="1.7" stroke-linecap="round"><path d="M12 2v20M3.5 7l17 10M20.5 7l-17 10"/><path d="M12 6l2-2M12 6l-2-2M12 18l2 2M12 18l-2 2"/></svg>',
-  arrows: '<svg viewBox="0 0 24 24" fill="none" stroke="#c9e6a0" stroke-width="1.7" stroke-linecap="round"><path d="M6 3v14M6 17l-2.5-3M6 17l2.5-3"/><path d="M12 2v12M12 14l-2.5-3M12 14l2.5-3"/><path d="M18 4v13M18 17l-2.5-3M18 17l2.5-3"/></svg>',
+  swordsman: `<svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M22.5 3.2l4.6 4.6-11.4 11.4-4.6-4.6L22.5 3.2z" fill="#dfe7f2" stroke="#8d97a8" stroke-width="0.7"/>
+    <path d="M23.6 4.4l3.1 3.1-9.9 9.9-3.1-3.1 9.9-9.9z" fill="#f4f8ff" opacity="0.75"/>
+    <path d="M9.4 14.9l2.9 2.9-2.2 2.2-2.9-2.9 2.2-2.2z" fill="#e0b455"/>
+    <path d="M11.6 15.6l-6.4 6.4 1.8 1.8 6.4-6.4-1.8-1.8z" fill="#6b4a2d"/>
+    <circle cx="5.6" cy="26.4" r="2.3" fill="#e0b455" stroke="#a8791f" stroke-width="0.6"/>
+  </svg>`,
+  archer: `<svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M7 5c9.5 1.5 16.5 8.5 18 18" fill="none" stroke="#8a5a2b" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M7 5L25 23" fill="none" stroke="#efe7d4" stroke-width="1.1"/>
+    <path d="M25 23l-1.2-5.6M25 23l-5.6-1.2" fill="none" stroke="#dfe7f2" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M7 5l-2.4 2.4M7 5l2.4 2.4" fill="none" stroke="#8a5a2b" stroke-width="1.6" stroke-linecap="round"/>
+    <path d="M14.5 16.5l6.8 6.8" fill="none" stroke="#e8dfc8" stroke-width="1.4"/>
+    <path d="M21.3 23.3l2.6 0.6-0.6-2.6" fill="#dfe7f2"/>
+  </svg>`,
+  knight: `<svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M16 2.5l10 4v9c0 6-4.4 10.6-10 13-5.6-2.4-10-7-10-13v-9l10-4z" fill="#3f86ff" stroke="#1c4fa8" stroke-width="1"/>
+    <path d="M16 6.2l6.6 2.7v6.4c0 4-2.9 7.2-6.6 8.9-3.7-1.7-6.6-4.9-6.6-8.9V8.9L16 6.2z" fill="#cfe0ff" opacity="0.35"/>
+    <path d="M16 10.5v8.4M12.4 14.2h7.2" stroke="#ffe6a8" stroke-width="2.1" stroke-linecap="round"/>
+  </svg>`,
+  catapult: `<svg viewBox="0 0 32 32" aria-hidden="true">
+    <rect x="4" y="22" width="24" height="4" rx="1.4" fill="#6b4a2d"/>
+    <circle cx="9.5" cy="26.5" r="3.1" fill="#4b4f57" stroke="#2b2e33" stroke-width="0.8"/>
+    <circle cx="22.5" cy="26.5" r="3.1" fill="#4b4f57" stroke="#2b2e33" stroke-width="0.8"/>
+    <path d="M9 22L17 7l7 5" fill="none" stroke="#8a5a2b" stroke-width="3" stroke-linecap="round"/>
+    <path d="M17 7l-1-3.4 5.4 3.2-4.4 0.2z" fill="#a9b3c2"/>
+    <path d="M23.5 12.4l3.5-2.2 1 1.7-3.6 2.2z" fill="#c9d3e0"/>
+    <circle cx="16" cy="18" r="3.4" fill="#8d8577" stroke="#5d574c" stroke-width="0.8"/>
+  </svg>`,
+  priest: `<svg viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M16 2.5v17" stroke="#8a5a2b" stroke-width="2.4" stroke-linecap="round"/>
+    <circle cx="16" cy="7.5" r="4.4" fill="#9fdcff" stroke="#4ea6d8" stroke-width="1"/>
+    <circle cx="16" cy="7.5" r="2" fill="#eaf9ff"/>
+    <path d="M12 24c0-3 1.8-5.5 4-5.5s4 2.5 4 5.5v5h-8v-5z" fill="#2f5fbf" stroke="#1c4fa8" stroke-width="0.8"/>
+    <path d="M16 20.5l1.6 2.6h-3.2L16 20.5z" fill="#ffe6a8"/>
+  </svg>`,
+  meteor: `<svg viewBox="0 0 32 32" aria-hidden="true">
+    <circle cx="21" cy="21" r="6.2" fill="#ff8a3d" stroke="#c94f16" stroke-width="1"/>
+    <circle cx="19.4" cy="19.6" r="2.6" fill="#ffd18a" opacity="0.85"/>
+    <path d="M16 16L5 5M11.5 16.5L6.5 11.5M16.5 11.5l-5-5" stroke="#ffb066" stroke-width="2.2" stroke-linecap="round" opacity="0.9"/>
+    <circle cx="27" cy="27" r="1.4" fill="#ffd18a"/>
+  </svg>`,
+  frost: `<svg viewBox="0 0 32 32" aria-hidden="true">
+    <g stroke="#a8e2ff" stroke-width="2" stroke-linecap="round">
+      <path d="M16 4v24M5.5 10l21 12M26.5 10l-21 12"/>
+    </g>
+    <g stroke="#e8f8ff" stroke-width="1.6" stroke-linecap="round">
+      <path d="M16 7l-2.4-2.4M16 7l2.4-2.4M16 25l-2.4 2.4M16 25l2.4 2.4"/>
+    </g>
+    <circle cx="16" cy="16" r="2.6" fill="#dff4ff"/>
+  </svg>`,
+  arrows: `<svg viewBox="0 0 32 32" aria-hidden="true">
+    <g stroke="#cfe6a8" stroke-width="2" stroke-linecap="round">
+      <path d="M9 4v18M16 2v20M23 5v17"/>
+    </g>
+    <g fill="#f0f4dd">
+      <path d="M9 24l-2.6-3.4h5.2L9 24zM16 24l-2.6-3.4h5.2L16 24zM23 24l-2.6-3.4h5.2L23 24z"/>
+    </g>
+  </svg>`,
 };
 
 const $ = (sel) => document.querySelector(sel);

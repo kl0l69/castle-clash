@@ -31,11 +31,13 @@ export class Unit {
 
     const built = buildUnitMesh(typeId, teamId);
     this.mesh = built.root;
-    this.weapon = built.weapon;
-    this.modelScale = 1.75;
+    this.parts = built.parts || {};
+    this.bodyBaseY = this.parts.body ? this.parts.body.position.y : 0;
+    this.modelScale = 1.5;
     this.height = built.height * this.modelScale;
+    this.mesh.scale.setScalar(this.modelScale);
     this.mesh.position.copy(this.pos);
-    this.mesh.rotation.y = teamId === 'player' ? 0 : Math.PI;
+    this.mesh.rotation.y = teamId === 'player' ? Math.PI : 0;
 
     this.ice = new THREE.Mesh(
       new THREE.BoxGeometry(0.95, 1.5, 0.75),
@@ -132,22 +134,19 @@ export class Unit {
     this.pos.z += vz * dt;
 
     const facing = Math.atan2(vx, vz);
-    this.mesh.rotation.y += Math.atan2(Math.sin(facing + Math.PI / 2 - this.mesh.rotation.y), Math.cos(facing + Math.PI / 2 - this.mesh.rotation.y)) * Math.min(1, dt * 8);
+    const diff = Math.atan2(Math.sin(facing - this.mesh.rotation.y), Math.cos(facing - this.mesh.rotation.y));
+    this.mesh.rotation.y += diff * Math.min(1, dt * 7);
 
-    this.phase += dt * (6 + this.def.speed * 1.6);
-    const bob = Math.sin(this.phase) * 0.045;
-    this.mesh.position.set(this.pos.x, this.pos.y + bob, this.pos.z);
-    this.mesh.rotation.z = Math.sin(this.phase * 0.5) * 0.045;
+    this.animateWalk(dt);
+    this.mesh.position.set(this.pos.x, this.pos.y, this.pos.z);
   }
 
   faceTarget(target) {
     const tx = target.pos ? target.pos.x : 0;
     const tz = target.pos ? target.pos.z : this.castleGateZ;
     const angle = Math.atan2(tx - this.pos.x, tz - this.pos.z);
-    this.mesh.rotation.y += Math.atan2(
-      Math.sin(angle + Math.PI / 2 - this.mesh.rotation.y),
-      Math.cos(angle + Math.PI / 2 - this.mesh.rotation.y),
-    ) * 0.35;
+    const diff = Math.atan2(Math.sin(angle - this.mesh.rotation.y), Math.cos(angle - this.mesh.rotation.y));
+    this.mesh.rotation.y += diff * 0.3;
   }
 
   attack(target, game) {
@@ -273,17 +272,7 @@ export class Unit {
       }
     }
 
-    if (this.attackAnim > 0) {
-      this.attackAnim = Math.max(0, this.attackAnim - dt * 3.6);
-      const swing = Math.sin((1 - this.attackAnim) * Math.PI);
-      if (this.typeId === 'catapult') {
-        this.weapon.rotation.x = -0.35 + swing * 1.1;
-      } else {
-        this.weapon.rotation.z = -0.25 - swing * 1.9;
-        this.weapon.rotation.x = swing * 0.5;
-      }
-      this.mesh.position.x = this.pos.x + Math.sin((1 - this.attackAnim) * Math.PI) * 0.12 * this.team.dir * -1;
-    }
+    this.animateAttack(dt);
   }
 
   targetDistCheck(target) {
@@ -292,9 +281,53 @@ export class Unit {
     return Math.hypot(dx, dz) - target.radius * 0.6;
   }
 
+  animateWalk(dt) {
+    const p = this.parts;
+    this.phase += dt * (7.5 + this.def.speed * 1.5);
+    const s = Math.sin(this.phase);
+    const c = Math.cos(this.phase);
+    if (p.legL) p.legL.rotation.x = s * 0.8;
+    if (p.legR) p.legR.rotation.x = -s * 0.8;
+    if (p.armL) p.armL.rotation.x = -s * 0.45;
+    if (p.armR && this.attackAnim <= 0) p.armR.rotation.x = s * 0.35;
+    if (p.body) {
+      p.body.position.y = this.bodyBaseY + Math.abs(c) * 0.05;
+      p.body.rotation.z = s * 0.035;
+      p.body.rotation.y = s * 0.06;
+    }
+    if (p.cape) p.cape.rotation.x = 0.12 + Math.abs(s) * 0.2;
+  }
+
   animateIdle(dt) {
-    this.phase += dt * 2.2;
-    this.mesh.position.set(this.pos.x, Math.sin(this.phase) * 0.02, this.pos.z);
+    const p = this.parts;
+    this.phase += dt * 2.4;
+    const s = Math.sin(this.phase);
+    if (p.body) {
+      p.body.position.y = this.bodyBaseY + s * 0.018;
+      p.body.rotation.z *= 0.9;
+      p.body.rotation.y *= 0.9;
+    }
+    if (p.legL) p.legL.rotation.x *= 0.88;
+    if (p.legR) p.legR.rotation.x *= 0.88;
+    if (p.armL) p.armL.rotation.x *= 0.88;
+    if (p.armR && this.attackAnim <= 0) p.armR.rotation.x *= 0.88;
+    this.mesh.position.set(this.pos.x, this.pos.y, this.pos.z);
+  }
+
+  animateAttack(dt) {
+    if (this.attackAnim <= 0) return;
+    this.attackAnim = Math.max(0, this.attackAnim - dt * 3.1);
+    const t = 1 - this.attackAnim;
+    const swing = Math.sin(t * Math.PI);
+    const p = this.parts;
+    if (this.typeId === 'catapult') {
+      if (p.armR) p.armR.rotation.x = -0.5 + swing * 1.25;
+    } else if (p.armR) {
+      p.armR.rotation.x = -1.7 * swing;
+      p.armR.rotation.z = -0.15 * swing;
+    }
+    if (p.body) p.body.rotation.x = 0.14 * swing;
+    this.mesh.position.x = this.pos.x - this.team.dir * 0.1 * swing;
   }
 }
 

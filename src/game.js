@@ -31,7 +31,7 @@ export class Game {
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.05;
+    this.renderer.toneMappingExposure = 1.18;
 
     this.scene = new THREE.Scene();
     this.camera = new THREE.PerspectiveCamera(42, 1, 0.5, 500);
@@ -79,7 +79,7 @@ export class Game {
     this.groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
     this.pointer = new THREE.Vector2();
     this.cameraBase = new THREE.Vector3();
-    this.cameraTarget = new THREE.Vector3(0, 1.4, -1.5);
+    this.cameraTarget = new THREE.Vector3(0, 1.2, -5);
 
     this.ui = new UI(this);
     this.setupComposer();
@@ -112,8 +112,8 @@ export class Game {
     this.camera.aspect = w / h;
     const aspect = this.camera.aspect;
     const factor = aspect < 0.7 ? 1.02 : aspect > 1.5 ? 0.96 : 1.0;
-    const dist = 48 * factor;
-    const pitch = THREE.MathUtils.degToRad(41);
+    const dist = 53 * factor;
+    const pitch = THREE.MathUtils.degToRad(43);
     this.cameraBase.set(
       this.cameraTarget.x,
       this.cameraTarget.y + Math.sin(pitch) * dist,

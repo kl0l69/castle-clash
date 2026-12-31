@@ -98,10 +98,10 @@ export function buildSky(scene) {
   sunSprite.position.copy(sunDir).multiplyScalar(260);
   scene.add(sunSprite);
 
-  const hemi = new THREE.HemisphereLight(0xbcd3ff, 0x6b5a3f, 0.85);
+  const hemi = new THREE.HemisphereLight(0xcfe0ff, 0x8a7550, 1.15);
   scene.add(hemi);
 
-  const sun = new THREE.DirectionalLight(0xffe3bd, 2.6);
+  const sun = new THREE.DirectionalLight(0xfff0d4, 3.1);
   sun.position.copy(sunDir).multiplyScalar(48);
   sun.castShadow = true;
   sun.shadow.mapSize.set(2048, 2048);
@@ -115,7 +115,7 @@ export function buildSky(scene) {
   sun.shadow.normalBias = 0.035;
   scene.add(sun);
 
-  const rim = new THREE.DirectionalLight(0x86a8ff, 0.55);
+  const rim = new THREE.DirectionalLight(0x9dbaff, 0.7);
   rim.position.set(30, 18, -34);
   scene.add(rim);
 

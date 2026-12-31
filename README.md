@@ -6,8 +6,8 @@
 
 ![شاشة البداية](docs/screens/menu.png)
 ![وسط المعركة](docs/screens/battle.png)
-![القتال والضرر](docs/screens/combat.png)
-![شاشة الانتصار](docs/screens/victory.png)
+![الوحدات عن قرب](docs/screens/units.png)
+![على الهاتف](docs/screens/mobile.png)
 
 ## الفكرة
 
